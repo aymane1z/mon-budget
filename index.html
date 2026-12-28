@@ -112,7 +112,7 @@ input:focus,select:focus,button:focus,textarea:focus{outline:2px solid var(--acc
       <div class="sal" id="salRow"></div>
       <form id="salForm" hidden style="margin-top:10px">
         <input id="salIn" type="number" inputmode="decimal" min="0" class="mb">
-        <label class="row sm mb"><input type="checkbox" id="salAll" checked><span class="grow" data-t="salAll"></span></label>
+        <p class="mut sm" style="margin:0 0 10px" data-t="salOnly"></p>
         <div class="row"><button class="btn grow" data-t="save"></button><button type="button" class="btn ghost" id="salX" data-t="cancel"></button></div>
       </form>
       <div class="sm mut" id="closeInfo" style="margin-top:10px"></div>
@@ -207,6 +207,7 @@ textarea{font:13px/1.4 Menlo,monospace;min-height:110px}
   <form class="card" id="fSet">
     <h2 data-t="salaryT"></h2>
     <label class="sm mut" data-t="salaryDef"></label>
+    <p class="mut sm" data-t="salaryDefTxt" style="margin:2px 0 6px"></p>
     <input id="sSal" type="number" inputmode="decimal" min="0" class="mb" style="font-size:22px;font-weight:600">
     <label class="sm mut" data-t="payDay"></label>
     <input id="sDay" type="number" inputmode="numeric" min="1" max="31" class="mb">
@@ -281,10 +282,10 @@ var T={fr:{
 nHome:'Suivi',nOps:'Opérations',nFixed:'Charges',nGoals:'Épargne',nSet:'Réglages',
 welcome:'Bienvenue',welcomeTxt:'Saisis ton salaire et le jour où il tombe. Tu pourras tout modifier ensuite.',salary:'Salaire mensuel (DH)',payDay:'Jour de paie',start:'Commencer',onbImport:'Tu as déjà des données ? Va dans Réglages → Sauvegarde → Importer.',
 reliquat:'Reliquat de la période',perDay:'Par jour jusqu’à la paie',proj:'Reliquat estimé à la paie',spent:'Dépensé',toPay:'Charges à venir',
-salAll:'Appliquer aussi aux périodes suivantes',save:'Enregistrer',cancel:'Annuler',calc:'Calcul du reliquat',flow:'Flux de consommation',cum:'Dépenses cumulées',rhythm:'Rythme du budget',projS:'Projection',byCat:'Par catégorie',
+salOnly:'Seul le salaire de ce mois change. Les autres mois gardent le leur.',salOf:'Salaire de {0}',salInh:'repris du mois précédent',save:'Enregistrer',cancel:'Annuler',calc:'Calcul du reliquat',flow:'Flux de consommation',cum:'Dépenses cumulées',rhythm:'Rythme du budget',projS:'Projection',byCat:'Par catégorie',
 expense:'Dépense',income:'Revenu',labelPh:'Libellé (ex. Marjane)',ops:'Opérations',search:'Rechercher',fixedT:'Charges du mois',addFixed:'Ajouter une charge',fixedPh:'Libellé (ex. Loyer, crédit…)',amount:'Montant DH',dayPh:'Jour de prélèvement',add:'Ajouter',
 savings:'Épargne totale',goalPh:'Objectif (ex. Vacances)',target:'Montant visé',addGoal:'Créer l’objectif',debts:'Dettes et prêts',iOwe:'Je dois',owedMe:'On me doit',whoPh:'À qui / qui',addDebt:'Ajouter',
-salaryT:'Salaire',salaryDef:'Salaire mensuel habituel (DH)',payDayTxt:'Chaque période va de ce jour au jour précédent du mois suivant (ex. du 28 au 27).',limits:'Plafonds par catégorie',limitsTxt:'Laisse vide pour ne pas fixer de plafond. Une alerte s’affiche à 80 %.',
+salaryT:'Salaire',salaryDef:'Salaire de départ (DH)',salaryDefTxt:'Utilisé seulement pour un mois dont tu n’as jamais saisi le salaire. Pour changer le salaire d’un mois précis, utilise « Modifier » sur l’écran Suivi de ce mois.',payDayTxt:'Chaque période va de ce jour au jour précédent du mois suivant (ex. du 28 au 27).',limits:'Plafonds par catégorie',limitsTxt:'Laisse vide pour ne pas fixer de plafond. Une alerte s’affiche à 80 %.',
 privacy:'Confidentialité',hideAmounts:'Masquer les montants',pinTxt:'Code à 4 chiffres demandé à l’ouverture de l’app.',pinPh:'Code',pinPh2:'Confirmer',pinSet:'Activer le code',pinActive:'Le code est activé.',pinDel:'Désactiver le code',
 lang:'Langue',backup:'Sauvegarde',backupTxt:'Tes données restent uniquement sur ce téléphone. Exporte-les de temps en temps et garde la copie dans Notes.',export:'Exporter',import:'Importer',copy:'Copier',pastePh:'Colle ici les données exportées',importGo:'Importer (remplace les données actuelles)',
 wipe:'Effacer toutes les données',wipeQ:'Tout effacer ? Cette action est définitive.',wipeYes:'Tout effacer',undo:'Annuler',pinEnter:'Entre ton code',forgot:'Code oublié ?',forgotTxt:'Sans le code, la seule solution est d’effacer les données de l’app, puis de réimporter ta dernière sauvegarde.',
@@ -301,10 +302,10 @@ cats:{courses:'Courses',transport:'Transport',resto:'Restaurants & cafés',maiso
 nHome:'المتابعة',nOps:'العمليات',nFixed:'الالتزامات',nGoals:'الادخار',nSet:'الإعدادات',
 welcome:'مرحبا',welcomeTxt:'أدخل راتبك واليوم الذي يصلك فيه. يمكنك تعديل كل شيء لاحقا.',salary:'الراتب الشهري (درهم)',payDay:'يوم الأجرة',start:'ابدأ',onbImport:'لديك بيانات؟ اذهب إلى الإعدادات ← النسخ الاحتياطي ← استيراد.',
 reliquat:'المتبقي في هذه الفترة',perDay:'لكل يوم حتى الأجرة',proj:'المتبقي المتوقع عند الأجرة',spent:'المصروف',toPay:'التزامات قادمة',
-salAll:'تطبيق على الفترات القادمة أيضا',save:'حفظ',cancel:'إلغاء',calc:'حساب المتبقي',flow:'وتيرة الاستهلاك',cum:'المصاريف التراكمية',rhythm:'وتيرة الميزانية',projS:'التوقع',byCat:'حسب الفئة',
+salOnly:'يتغير راتب هذا الشهر فقط. تحتفظ الأشهر الأخرى برواتبها.',salOf:'راتب {0}',salInh:'مأخوذ من الشهر السابق',save:'حفظ',cancel:'إلغاء',calc:'حساب المتبقي',flow:'وتيرة الاستهلاك',cum:'المصاريف التراكمية',rhythm:'وتيرة الميزانية',projS:'التوقع',byCat:'حسب الفئة',
 expense:'مصروف',income:'دخل',labelPh:'الوصف (مثلا مرجان)',ops:'العمليات',search:'بحث',fixedT:'التزامات الشهر',addFixed:'إضافة التزام',fixedPh:'الوصف (مثلا الكراء، القرض…)',amount:'المبلغ بالدرهم',dayPh:'يوم الاقتطاع',add:'إضافة',
 savings:'مجموع الادخار',goalPh:'الهدف (مثلا العطلة)',target:'المبلغ المستهدف',addGoal:'إنشاء الهدف',debts:'الديون والسلف',iOwe:'علي',owedMe:'لي',whoPh:'لمن / من',addDebt:'إضافة',
-salaryT:'الراتب',salaryDef:'الراتب الشهري المعتاد (درهم)',payDayTxt:'كل فترة تبدأ من هذا اليوم إلى اليوم الذي قبله في الشهر الموالي (مثلا من 28 إلى 27).',limits:'سقف كل فئة',limitsTxt:'اتركه فارغا إن لم ترد سقفا. يظهر تنبيه عند 80٪.',
+salaryT:'الراتب',salaryDef:'الراتب الأولي (درهم)',salaryDefTxt:'يُستعمل فقط لشهر لم تُدخل راتبه أبدا. لتغيير راتب شهر معين، استعمل « تعديل » في شاشة المتابعة لذلك الشهر.',payDayTxt:'كل فترة تبدأ من هذا اليوم إلى اليوم الذي قبله في الشهر الموالي (مثلا من 28 إلى 27).',limits:'سقف كل فئة',limitsTxt:'اتركه فارغا إن لم ترد سقفا. يظهر تنبيه عند 80٪.',
 privacy:'الخصوصية',hideAmounts:'إخفاء المبالغ',pinTxt:'رمز من 4 أرقام يُطلب عند فتح التطبيق.',pinPh:'الرمز',pinPh2:'تأكيد',pinSet:'تفعيل الرمز',pinActive:'الرمز مفعّل.',pinDel:'إلغاء الرمز',
 lang:'اللغة',backup:'النسخ الاحتياطي',backupTxt:'بياناتك محفوظة في هذا الهاتف فقط. صدّرها من حين لآخر واحتفظ بالنسخة في الملاحظات.',export:'تصدير',import:'استيراد',copy:'نسخ',pastePh:'ألصق هنا البيانات المصدّرة',importGo:'استيراد (يعوّض البيانات الحالية)',
 wipe:'حذف كل البيانات',wipeQ:'حذف كل شيء؟ لا يمكن التراجع.',wipeYes:'حذف الكل',undo:'تراجع',pinEnter:'أدخل الرمز',forgot:'نسيت الرمز؟',forgotTxt:'بدون الرمز، الحل الوحيد هو حذف بيانات التطبيق ثم استيراد آخر نسخة احتياطية.',
@@ -353,8 +354,18 @@ function now(){return new Date()}
 var cur=keyOf(now());
 
 function carryIn(k){var p=S.periods[shiftK(k,-1)];return p&&p.close&&p.close.mode==='report'?+p.close.amount||0:0}
+function salaryInfo(k){
+  var p=S.periods[k];if(p&&p.salary!=null)return{v:+p.salary,own:true};
+  var ks=Object.keys(S.periods).filter(function(x){return x<k&&S.periods[x].salary!=null}).sort();
+  return{v:ks.length?+S.periods[ks[ks.length-1]].salary:+S.settings.salary,own:false};
+}
+function freezeSalaries(){ // fix every month already used to the salary it shows now, so a later change elsewhere cannot move it
+  var ks=Object.keys(S.periods).sort(),now0=keyOf(now()),vals={};
+  ks.concat([now0]).forEach(function(k){vals[k]=salaryInfo(k).v});
+  ks.concat([now0]).forEach(function(k){var p=P(k);if(p.salary==null&&(k<=now0||hasData(p)))p.salary=vals[k]});
+}
 function calc(k){
-  var p=P(k),sal=p.salary!=null?+p.salary:+S.settings.salary,inc=sum(p.inc.map(function(x){return x.a})),car=carryIn(k);
+  var p=P(k),sal=salaryInfo(k).v,inc=sum(p.inc.map(function(x){return x.a})),car=carryIn(k);
   var F=sum(S.fixed.map(function(f){return f.a})),X=sum(p.exp.map(function(e){return e.a}));
   var paid=sum(S.fixed.filter(function(f){return p.paid[f.id]}).map(function(f){return f.a}));
   var total=sal+inc+car,V=total-F,R=V-X;
@@ -401,7 +412,7 @@ function render(){
   $('#kDay').textContent=c.left>0?money(Math.max(0,c.daily)):'—';
   $('#kProj').textContent=money(c.proj);$('#kProj').style.color=c.proj<0?'var(--bad)':'';
   $('#kSpent').textContent=money(c.X);$('#kPay').textContent=money(c.F-c.paid);
-  $('#salRow').innerHTML='<span>'+esc(t('sal'))+' <b class="num">'+esc(money(c.sal))+'</b></span><button class="btn ghost sm" id="salE">'+esc(t('edit'))+'</button>';
+  var si=salaryInfo(cur);$('#salRow').innerHTML='<span>'+esc(t('salOf',e.toLocaleDateString(L().loc,{month:'long'})))+' <b class="num">'+esc(money(c.sal))+'</b>'+(si.own?'':'<br><small class="mut">'+esc(t('salInh'))+'</small>')+'</span><button class="btn ghost sm" id="salE">'+esc(t('edit'))+'</button>';
   $('#salForm').hidden=!salEdit;
   var ci=$('#closeInfo');ci.innerHTML='';
   if(p.close){var msg=p.close.mode==='report'?t('cReport',money(p.close.amount)):p.close.mode==='save'?t('cSave',money(p.close.amount)):t('cNone');
@@ -535,7 +546,7 @@ $('#v-home').addEventListener('click',function(ev){var id=ev.target.id;
 });
 $('#salX').onclick=function(){salEdit=false;render()};
 $('#salForm').addEventListener('submit',function(ev){ev.preventDefault();var v=+$('#salIn').value;if(!(v>=0))return;
-  if($('#salAll').checked){S.settings.salary=v;Object.keys(S.periods).forEach(function(k){if(k>=cur)S.periods[k].salary=null})}else P(cur).salary=v;
+  freezeSalaries();P(cur).salary=v;
   salEdit=false;persist();render();toast(t('saved'))});
 
 /* ---- operations ---- */
@@ -586,7 +597,7 @@ $('#v-goals').addEventListener('click',function(ev){var el=ev.target.closest('bu
 
 /* ---- settings ---- */
 $('#fSet').addEventListener('submit',function(ev){ev.preventDefault();var s=+$('#sSal').value,d=+$('#sDay').value;
-  if(s>=0)S.settings.salary=s;if(d>=1&&d<=31&&Math.round(d)!==S.settings.payDay){S.settings.payDay=Math.round(d);rekey()}
+  if(s>=0&&s!==+S.settings.salary){freezeSalaries();S.settings.salary=s}if(d>=1&&d<=31&&Math.round(d)!==S.settings.payDay){S.settings.payDay=Math.round(d);rekey()}
   cur=keyOf(now());persist();$('#sSal').blur();$('#sDay').blur();render();toast(t('saved'))});
 function rekey(){ // a new pay day moves operations into the right periods; per-period salary, paid boxes and closings stay on their key
   var old=S.periods,np={};Object.keys(old).forEach(function(k){np[k]={salary:old[k].salary,inc:[],exp:[],paid:old[k].paid,close:old[k].close}});
